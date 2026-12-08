@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borcean Ciprian | Site-uri Web & Meniuri QR fără Abonament Lunar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-hero-start: #1e4643;
+      --bg-hero-end: #2c625e;
+      --bg-main: #f5f2eb;
+      --bg-alt: #ebe5d9;
+      --surface: #fcfbf9;
+      --primary: #158068;
+      --primary-hover: #0f6653;
+      --accent: #d96b27;
+      --text-dark: #1c2423;
+      --text-muted: #525e5c;
+      --border: #ddd5c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(30, 70, 67, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: #6ee7b7;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.8rem;
+    }
+
+    nav a {
+      color: #e2eceb;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: #6ee7b7;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-nav {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1.05rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.25s;
+    }
+
+    .btn-nav:hover {
+      opacity: 0.9;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #183a37;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.75rem 1.25rem 1.1rem;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: #e2eceb;
+      text-decoration: none;
+      padding: 0.65rem 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-hero-start) 0%, var(--bg-hero-end) 100%);
+      color: #fff;
+      padding: 7.5rem 1.25rem 4.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge-zero {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #a7f3d0;
+      padding: 0.4rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.5px;
+      overflow-wrap: break-word;
+    }
+
+    .hero h1 span {
+      color: #6ee7b7;
+    }
+
+    .hero p {
+      color: #e6f0ef;
+      font-size: 1.02rem;
+      margin-bottom: 1.8rem;
+      max-width: 600px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.9rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.96rem;
+      text-align: center;
+      transition: transform 0.2s, opacity 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 0.9rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.96rem;
+      text-align: center;
+      transition: background 0.25s;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 1.75rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1.1rem;
+      color: #fff;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.92rem;
+      color: #f0f7f6;
+    }
+
+    .check-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-icon {
+      color: #6ee7b7;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4.5rem 1.25rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header span {
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.76rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin: 0.4rem 0 0.75rem;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(30, 70, 67, 0.04);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: #e6f3f0;
+      color: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #e6f3f0;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    /* Portfolio / Demos */
+    .portfolio-wrapper {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.8rem;
+    }
+
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .demo-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .demo-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .demo-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .demo-body h3 {
+      font-size: 1.22rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .demo-body p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn-demo {
+      display: block;
+      text-align: center;
+      background: var(--bg-hero-start);
+      color: #fff;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.25s;
+    }
+
+    .btn-demo:hover {
+      background: var(--primary);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      position: relative;
+      box-shadow: 0 12px 30px rgba(21, 128, 104, 0.1);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      right: 18px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .price-amount {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin: 0.7rem 0 0.25rem;
+    }
+
+    .price-note {
+      font-size: 0.83rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1.3rem;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 1.6rem;
+    }
+
+    .price-features li {
+      padding: 0.45rem 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-features li::before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Contact Form */
+    .contact-box {
+      background: linear-gradient(135deg, var(--bg-hero-start) 0%, var(--bg-hero-end) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 3rem 2.2rem;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.7rem, 3.8vw, 2.4rem);
+      margin-bottom: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .contact-info p {
+      color: #e2eceb;
+      margin-bottom: 1.4rem;
+      font-size: 0.96rem;
+    }
+
+    .step-item {
+      margin-bottom: 0.9rem;
+      font-size: 0.91rem;
+      color: #f0f7f6;
+    }
+
+    .step-item strong {
+      color: #6ee7b7;
+    }
+
+    .form-card {
+      background: var(--surface);
+      color: var(--text-dark);
+      border-radius: 12px;
+      padding: 1.75rem;
+      width: 100%;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      background: var(--bg-main);
+      padding: 0.8rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    footer {
+      background: #173634;
+      color: #c2d4d2;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    /* Tablet & Mobile Responsive */
+    @media (max-width: 960px) {
+      .services-grid,
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-inner,
+      .contact-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav ul {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .hero {
+        padding: 6.2rem 1rem 3.5rem;
+      }
+
+      .hero-btns {
+        flex-direction: column;
+      }
+
+      .hero-btns a {
+        width: 100%;
+      }
+
+      .hero-card {
+        padding: 1.35rem;
+      }
+
+      section {
+        padding: 3.5rem 1rem;
+      }
+
+      .section-header {
+        margin-bottom: 2.2rem;
+      }
+
+      .services-grid,
+      .demos-grid,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+      }
+
+      .demo-img {
+        height: 185px;
+      }
+
+      .price-card.featured {
+        margin-top: 0.5rem;
+      }
+
+      .contact-box {
+        padding: 1.75rem 1.15rem;
+        border-radius: 14px;
+        gap: 1.75rem;
+      }
+
+      .form-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Borcean<span>Ciprian</span></a>
+      <nav>
+        <ul>
+          <li><a href="#servicii">Servicii</a></li>
+          <li><a href="#portofoliu">Exemple Live</a></li>
+          <li><a href="#preturi">Tarife</a></li>
+          <li><a href="#contact">Cere Ofertă</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="#contact" class="btn-nav">Ofertă</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Meniu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#servicii">Servicii</a>
+      <a href="#portofoliu">Exemple Live</a>
+      <a href="#preturi">Tarife</a>
+      <a href="#contact">Cere Ofertă</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="badge-zero">⚡ Fără abonamente lunare • Gata în 2–3 zile</div>
+        <h1>Site-uri web & Meniuri QR pentru afacerea ta, cu <span>0 RON costuri lunare</span></h1>
+        <p>Plătești o singură dată realizarea, iar eu îți predau proiectul complet funcțional pe contul tău gratuit de găzduire. Ești 100% proprietar, fără taxe ascunse sau abonamente recurente.</p>
+        <div class="hero-btns">
+          <a href="#portofoliu" class="btn-primary">Vezi Exemplele Live</a>
+          <a href="#contact" class="btn-outline-light">Cere o Schiță Gratuită</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>De ce aleg antreprenorii această variantă?</h3>
+        <ul class="check-list">
+          <li><span class="check-icon">✓</span><div><strong>0 RON găzduire pe viață:</strong> Economisești 600 – 1.800 RON în fiecare an față de platformele cu abonament.</div></li>
+          <li><span class="check-icon">✓</span><div><strong>Plata doar la final:</strong> Îți arăt site-ul gata de testat pe telefon și plătești doar când ești 100% mulțumit.</div></li>
+          <li><span class="check-icon">✓</span><div><strong>Optimizat pentru mobil:</strong> Se încarcă instantaneu pe orice telefon, cu buton direct de WhatsApp și apel.</div></li>
+          <li><span class="check-icon">✓</span><div><strong>Proprietate totală:</strong> Contul și fișierele rămân ale tale, fără să depinzi de nimeni.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Servicii -->
+  <section id="servicii">
+    <div class="section-header">
+      <span>Soluții digitale simple</span>
+      <h2>Ce pot construi pentru afacerea ta</h2>
+      <p>Fără termeni tehnici complicați. Primești exact uneltele de care ai nevoie ca să atragi clienți și să economisești timp.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Site-uri de Prezentare</h3>
+        <p>Ideale pentru pensiuni, cabinete, saloane, frizerii, fotografi, service-uri auto sau meșteri. Prezentare clară, galerie foto, hartă și programări rapide pe WhatsApp.</p>
+        <span class="service-tag">Găzduire 0 RON / lună</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Meniuri Digitale cu Cod QR</h3>
+        <p>Pentru restaurante, pizzerii, terase și cafenele. Clienții scanează codul de pe masă și văd meniul cu poze, gramaje și prețuri direct pe telefon.</p>
+        <span class="service-tag">Cod QR static inclus (nu expiră)</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Automatizări Excel & Sheets</h3>
+        <p>Tabele inteligente pentru evidența încasărilor, cheltuielilor, stocurilor, pontajului sau calculul automat al profitului firmei tale.</p>
+        <span class="service-tag">Făcut pe nevoia ta</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portofoliu Demo -->
+  <div class="portfolio-wrapper">
+    <section id="portofoliu">
+      <div class="section-header">
+        <span>Portofoliu Demonstrativ</span>
+        <h2>Testează exemple reale chiar acum</h2>
+        <p>Deschide oricare dintre site-urile de mai jos pe telefon sau calculator ca să vezi calitatea și viteza de încărcare.</p>
+      </div>
+
+      <div class="demos-grid">
+        <div class="demo-card">
+          <img src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=700&q=80" alt="Demo Pensiune" class="demo-img">
+          <div class="demo-body">
+            <div>
+              <span class="demo-cat">Turism & Cazare</span>
+              <h3>Pensiunea Valea Cernei</h3>
+              <p>Site de prezentare cu camere, tarife, facilități, galerie foto, hartă și rezervare directă fără comision pe WhatsApp.</p>
+            </div>
+            <a href="https://demo-pensiune-ciprian.netlify.app" target="_blank" class="btn-demo">Deschide Site-ul Demo ↗</a>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80" alt="Demo Frizerie" class="demo-img">
+          <div class="demo-body">
+            <div>
+              <span class="demo-cat">Saloane & Barber Shop</span>
+              <h3>Blade & Craft Barber Shop</h3>
+              <p>Listă transparentă de servicii și prețuri, echipa de frizeri, galerie lucrări și programare rapidă pe telefon.</p>
+            </div>
+            <a href="https://demo-frizerie-ciprian.netlify.app" target="_blank" class="btn-demo">Deschide Site-ul Demo ↗</a>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=80" alt="Demo Comunitate Psihologie" class="demo-img">
+          <div class="demo-body">
+            <div>
+              <span class="demo-cat">Psihologie & Evenimente</span>
+              <h3>Femei ca la carte</h3>
+              <p>Platformă editorială pentru ateliere de dezvoltare personală, evenimente, brunch-uri tematice și ședințe individuale.</p>
+            </div>
+            <a href="https://demo-psiholog-ciprian.netlify.app" target="_blank" class="btn-demo">Deschide Site-ul Demo ↗</a>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="Demo Fotograf" class="demo-img">
+          <div class="demo-body">
+            <div>
+              <span class="demo-cat">Evenimente & Portofoliu</span>
+              <h3>Portofoliu Fotograf Nunți</h3>
+              <p>Galerie foto elegantă cu vizualizare pe tot ecranul, pachete de servicii și formular de verificare disponibilitate.</p>
+            </div>
+            <a href="https://demo-fotograf-ciprian.netlify.app" target="_blank" class="btn-demo">Deschide Site-ul Demo ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Tarife -->
+  <section id="preturi">
+    <div class="section-header">
+      <span>Prețuri corecte</span>
+      <h2>Investiție unică, fără taxe lunare</h2>
+      <p>Alegi pachetul potrivit pentru afacerea ta. Plata se face doar la final, după ce testezi varianta realizată.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <h3>Meniu Digital QR</h3>
+          <div class="price-amount">300 RON</div>
+          <div class="price-note">Plată unică • 0 RON / lună</div>
+          <ul class="price-features">
+            <li>Pagină de meniu optimizată pentru telefon</li>
+            <li>Categorii rapide (Pizza, Grill, Băuturi etc.)</li>
+            <li>Cod QR static gata de printat pe mese</li>
+            <li>Afișare parolă Wi-Fi și program</li>
+            <li>Găzduire gratuită pe viață</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-demo">Comandă Meniu QR</a>
+      </div>
+
+      <div class="price-card featured">
+        <span class="popular-badge">Cel mai ales</span>
+        <div>
+          <h3>Site de Prezentare Complet</h3>
+          <div class="price-amount">500 RON</div>
+          <div class="price-note">Plată unică • 0 RON / lună</div>
+          <ul class="price-features">
+            <li>Design modern adaptat afacerii tale</li>
+            <li>Galerie foto, servicii, tarife și descriere</li>
+            <li>Formular de rezervare / programare pe WhatsApp</li>
+            <li>Hartă Google integrată și buton apel direct</li>
+            <li>Predare pe contul tău gratuit (100% proprietar)</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-primary" style="text-align:center; width:100%;">Cere Site de Prezentare</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <h3>Excel / Google Sheets Custom</h3>
+          <div class="price-amount">de la 200 RON</div>
+          <div class="price-note">Plată unică • Fără abonament</div>
+          <ul class="price-features">
+            <li>Evidență încasări, cheltuieli și profit</li>
+            <li>Gestiune stocuri sau registru clienți</li>
+            <li>Formule automate și grafice clare</li>
+            <li>Ghid simplu de utilizare inclus</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-demo">Solicită Tabel Custom</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="padding-top: 1rem;">
+    <div class="contact-box">
+      <div class="contact-info">
+        <h2>Hai să discutăm despre proiectul tău</h2>
+        <p>Spune-mi pe scurt cu ce te ocupi, iar eu îți pregătesc o primă variantă demonstrativă fără nicio obligație.</p>
+        <div class="step-item"><strong>1. Îmi trimiți detaliile:</strong> Numele afacerii, serviciile/prețurile și câteva poze (chiar și de pe Facebook).</div>
+        <div class="step-item"><strong>2. Îți fac varianta de test:</strong> În 2–3 zile primești linkul să îl testezi pe telefon.</div>
+        <div class="step-item"><strong>3. Plătești doar dacă îți place:</strong> Facem ultimele retușuri și îți predau site-ul gata de promovat.</div>
+      </div>
+
+      <div class="form-card">
+        <form id="offerForm">
+          <div class="form-group">
+            <label for="numeClient">Numele tău / Afacerea</label>
+            <input type="text" id="numeClient" placeholder="Ex: Pensiunea Poiana / Ion Popescu" required />
+          </div>
+          <div class="form-group">
+            <label for="tipProiect">Ce te interesează?</label>
+            <select id="tipProiect">
+              <option value="Site de Prezentare (500 RON - 0 RON/lună)">Site de Prezentare (500 RON - 0 RON/lună)</option>
+              <option value="Meniu Digital cu Cod QR (300 RON - 0 RON/lună)">Meniu Digital cu Cod QR (300 RON - 0 RON/lună)</option>
+              <option value="Automatizare Excel / Google Sheets (de la 200 RON)">Automatizare Excel / Google Sheets (de la 200 RON)</option>
+              <option value="Alt tip de proiect">Alt tip de proiect</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="detalii">Câteva detalii despre ce ai nevoie</label>
+            <textarea id="detalii" rows="3" placeholder="Ex: Am o frizerie și vreau un site cu lista de prețuri și programări pe WhatsApp..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Trimite mesajul pe WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Borcean Ciprian • Creare Site-uri Web, Meniuri QR & Automatizări fără abonament lunar.</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('open');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    document.getElementById('offerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nume = document.getElementById('numeClient').value;
+      const proiect = document.getElementById('tipProiect').value;
+      const detalii = document.getElementById('detalii').value;
+
+      const telefonCiprian = "40764625983";
+      const mesaj = `Salut, Ciprian! Sunt ${nume} și am văzut portofoliul tău.\n• Mă interesează: ${proiect}\n• Detalii: ${detalii}`;
+
+      window.open(`https://wa.me/${telefonCiprian}?text=${encodeURIComponent(mesaj)}`, '_blank');
+    });
+  </script>
+</body>
+</html>
